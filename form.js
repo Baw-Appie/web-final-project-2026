@@ -67,9 +67,14 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   } else {
     messageError.textContent = '';
   }
-  if (!valid) {
-    e.preventDefault();
-  }
+
   e.preventDefault();
-  // 모달 넣기
+
+  if (valid) {
+    document.getElementById('successModal').classList.add('open');
+  }
+});
+
+document.getElementById('modalClose').addEventListener('click', function() {
+  document.getElementById('successModal').classList.remove('open');
 });
