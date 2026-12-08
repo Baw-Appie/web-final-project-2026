@@ -159,6 +159,11 @@ section.hero::before {
 
 section.research {
   background-color: var(--color-background-subtle);
+  display: flex;
+  flex-direction: row;
+  gap: 100px;
+  justify-content: space-between;
+  align-items: start;
 }
 
 section.research .research-principles {
@@ -166,14 +171,6 @@ section.research .research-principles {
   background: var(--color-background);
   padding: 20px;
   border-radius: 8px;
-}
-
-section.research {
-  display: flex;
-  flex-direction: row;
-  gap: 100px;
-  justify-content: space-between;
-  align-items: start;
 }
 
 section.research .research-story {
