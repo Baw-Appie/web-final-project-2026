@@ -1,3 +1,40 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  --color-background: #fff;
+  --color-background-subtle: #f9f9f9;
+  --color-background-nav: #f0f0f0;
+  --color-background-hover: #e0e0e0;
+  --color-background-input: #fafafa;
+  --color-text: #333;
+  --color-text-heading: #222;
+  --color-text-secondary: #666;
+  --color-text-label: #444;
+  --color-border: #ccc;
+  --color-accent: #007bff;
+  --color-accent-hover: #0056b3;
+  --color-error: #e74c3c;
+  --color-shadow: rgba(0, 0, 0, 0.07);
+  --color-text-on-image: #fff;
+}
+
+:root.dark {
+  --color-background: #121212;
+  --color-background-subtle: #1b1b1b;
+  --color-background-nav: #242424;
+  --color-background-hover: #383838;
+  --color-background-input: #242424;
+  --color-text: #e5e5e5;
+  --color-text-heading: #f5f5f5;
+  --color-text-secondary: #b0b0b0;
+  --color-text-label: #d0d0d0;
+  --color-border: #444;
+  --color-accent: #66b2ff;
+  --color-accent-hover: #3b91e6;
+  --color-error: #ff6b6b;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+}
+
 html {
   font-family: "Pretendard";
   box-sizing: border-box;
@@ -6,10 +43,12 @@ html {
 body {
   margin: 0;
   padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 .nav {
-  background-color: #f0f0f0;
+  background-color: var(--color-background-nav);
   padding: 24px;
   display: flex;
   justify-content: space-between;
@@ -21,30 +60,45 @@ body {
   text-decoration: none;
   font-size: 24px;
   font-weight: bold;
-  color: #333;
+  color: var(--color-text);
   transition: color 0.3s ease;
 }
 
 .nav-title:hover {
-  color: #007bff;
+  color: var(--color-accent);
 }
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 16px;
+}
+
+.theme-toggle {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-background-hover);
 }
 
 .nav-link {
   text-decoration: none;
-  color: #333;
+  color: var(--color-text);
   font-size: 16px;
   transition: color 0.3s ease, background-color 0.3s ease;
   padding: 8px 12px;
 }
 
 .nav-link:hover {
-  color: #007bff;
-  background-color: #e0e0e0;
+  color: var(--color-accent);
+  background-color: var(--color-background-hover);
   border-radius: 4px;
 }
 
@@ -62,7 +116,7 @@ section.hero {
   overflow: hidden;
   text-align: center;
   padding: 80px 20px;
-  color: #fff;
+  color: var(--color-text-on-image);
 }
 
 section.hero::before {
@@ -77,12 +131,12 @@ section.hero::before {
 }
 
 section.research {
-  background-color: #f9f9f9;
+  background-color: var(--color-background-subtle);
 }
 
 section.research .research-principles {
-  border: 1px solid #ccc;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
   padding: 20px;
   border-radius: 8px;
 }
@@ -117,7 +171,7 @@ section.research .research-story .research-principles ul.research-principles-lis
 }
 
 section.monthlycoffee .monthlycoffee-description {
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 section.monthlycoffee .monthlycoffee-items {
@@ -128,9 +182,9 @@ section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
   flex: 1;
   margin: 10px;
   padding: 20px;
-  background-color: #fff;
+  background-color: var(--color-background);
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
 }
 
 .monthlycoffee-item-image {
@@ -153,7 +207,7 @@ section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
 
 .monthlycoffee-item-title-english {
   font-size: 15px;
-  color: #666;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 .monthlycoffee-item-title {
@@ -161,7 +215,7 @@ section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
 }
 
 section.about {
-  background-color: #f9f9f9;
+  background-color: var(--color-background-subtle);
   display: flex;
   flex-direction: row;
   gap: 100px;
@@ -181,8 +235,8 @@ ul.about-info {
 }
 
 footer {
-  background-color: #333;
-  color: #fff;
+  background-color: var(--color-background-nav);
+  color: var(--color-text);
   text-align: center;
   padding: 20px;
 }
@@ -191,19 +245,19 @@ footer {
 
 /* Contact Form */
 section.contact-form-section {
-  background-color: #fff;
+  background-color: var(--color-background);
   padding: 20px;
   max-width: 600px;
   margin: 40px auto;
   border-radius: 12px;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  box-shadow: 0 2px 16px var(--color-shadow);
 }
 
 section.contact-form-section h2 {
   font-size: 28px;
   margin-bottom: 24px;
   margin-top: 0;
-  color: #222;
+  color: var(--color-text-heading);
 }
 
 .contact-form {
@@ -220,7 +274,7 @@ section.contact-form-section h2 {
 
 .form-group label {
   font-size: 15px;
-  color: #444;
+  color: var(--color-text-label);
   margin-bottom: 2px;
 }
 
@@ -228,31 +282,32 @@ section.contact-form-section h2 {
 .form-group textarea,
 .form-group select {
   padding: 10px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: 16px;
   font-family: inherit;
-  background: #fafafa;
+  color: var(--color-text);
+  background: var(--color-background-input);
   transition: border-color 0.2s;
 }
 
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-  border-color: #007bff;
+  border-color: var(--color-accent);
   outline: none;
 }
 
 .form-group .error-message {
-  color: #e74c3c;
+  color: var(--color-error);
   font-size: 13px;
   min-height: 18px;
   margin-top: 2px;
 }
 
 .submit-btn {
-  background-color: #007bff;
-  color: #fff;
+  background-color: var(--color-accent);
+  color: var(--color-background);
   border: none;
   border-radius: 6px;
   padding: 12px 0;
@@ -263,5 +318,5 @@ section.contact-form-section h2 {
 }
 
 .submit-btn:hover {
-  background-color: #0056b3;
+  background-color: var(--color-accent-hover);
 }
