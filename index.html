@@ -8,18 +8,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="홍박사의 스페셜티 커피 로스터리 연구소. 홍박사 커피입니다.">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet CSS / JS (무료, API 키 불필요) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 
 <body>
 
-  <nav class="nav">
-    <a class="nav-title" href="index.html">홍박사커피</a>
-    <div class="nav-links">
-      <a class="nav-link" href="index.html">홈</a>
-      <a class="nav-link" href="contact.html">문의하기</a>
-    </div>
-  </nav>
+  <header>
+    <nav class="nav">
+      <a class="nav-title" href="index.html">홍박사커피</a>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">홈</a>
+        <a class="nav-link" href="contact.html">문의하기</a>
+      </div>
+    </nav>
+  </header>
 
   <section class="hero">
     <h1 class="hero-title">홍박사커피</h1>
@@ -78,7 +84,7 @@
   </section>
 
   <section class="about">
-    <div class="about-map">
+    <div class="about-map" id="about-map">
 
     </div>
     <div class="about-story">
@@ -101,5 +107,22 @@
 
 </body>
 
+
+<script>
+  // 1) 지도 생성: [위도, 경도], 확대 레벨(0~19)
+  const map = L.map('about-map').setView([37.5665, 126.9780], 15); // 서울시청
+
+  // 2) OpenStreetMap 타일 연결 (출처 표기는 OSM 이용 조건상 필수)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  // 3) 마커 + 팝업
+  L.marker([37.5665, 126.9780])
+    .addTo(map)
+    .bindPopup('<b>홍박사커피 연구소</b>')
+    .openPopup();
+</script>
 
 </html>
