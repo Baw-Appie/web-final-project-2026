@@ -21,7 +21,12 @@
   <header>
     <nav class="nav">
       <a class="nav-title" href="index.html">홍박사커피</a>
-      <div class="nav-links">
+      <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
         <a class="nav-link" href="index.html">홈</a>
         <a class="nav-link" href="contact.html">문의하기</a>
         <button class="theme-toggle" type="button">다크 모드</button>
@@ -83,6 +88,7 @@
   </footer>
 
   <script src="form.js"></script>
+  <script src="nav.js"></script>
   <script src="darkmode.js"></script>
 
 </body>
