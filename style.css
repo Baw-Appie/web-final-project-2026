@@ -150,6 +150,12 @@ section.hero::before {
   filter: brightness(0.7) blur(5px);
 }
 
+section.hero .hero-slogan {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
 section.research {
   background-color: var(--color-background-subtle);
   display: flex;
