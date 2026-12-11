@@ -217,6 +217,12 @@ setDarkMode(savedTheme === "dark");
 </nav>
 ```
 3. CSS 속성
+
+미디어쿼리 조건은 `@media (max-width: 768px)`이다. 브라우저 화면(뷰포트) 너비가 768px 이하일 때만 블록 안의 규칙이 적용되고, 769px 이상이면 블록 전체가 무시되어 기본 규칙만 적용된다.  
+`style.css`에는 `@media (max-width: 1024px)` 블록도 있지만 그 안에는 헤더 관련 규칙이 없으므로, 헤더는 태블릿 너비(769px~1024px)에서도 PC와 같은 모양으로 나온다.
+
+#### 3-1. 기본 규칙: PC/태블릿 (769px 이상) (`style.css`)
+
 ```css
 .nav {
   background-color: var(--color-background-nav);
@@ -227,24 +233,55 @@ setDarkMode(savedTheme === "dark");
   flex-direction: row;
 }
 
-.nav-title {
-  text-decoration: none;
-  font-size: 24px;
-  font-weight: bold;
-  color: var(--color-text);
-  transition: color 0.3s ease;
-}
-
-.nav-title:hover {
-  color: var(--color-accent);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  cursor: pointer;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 16px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+  padding: 8px 12px;
+}
+```
+
+- `.nav`
+  - `display: flex`, `flex-direction: row`: 헤더 안의 자식 요소(`a.nav-title`, `button.nav-toggle`, `div.nav-links`)를 가로 한 줄로 배치한다.
+  - `flex-wrap`을 따로 지정하지 않았으므로 기본값 `nowrap`이 적용된다. 그래서 자식 요소들은 다음 줄로 넘어가지 않고 항상 한 줄 안에 놓인다.
+  - `justify-content: space-between`: 자식 요소 사이에 남는 공간을 고르게 나눠서 첫 번째 요소는 왼쪽 끝에, 마지막 요소는 오른쪽 끝에 붙인다. PC에서는 `.nav-toggle`이 `display: none`이라 배치에서 빠지기 때문에, 로고(`.nav-title`)는 왼쪽 끝에, 메뉴 묶음(`.nav-links`)은 오른쪽 끝에 놓인다.
+  - `align-items: center`: 글자 크기가 다른 로고와 메뉴를 세로 방향 가운데에 맞춘다.
+  - `padding: 24px`: 헤더 안쪽 여백을 위아래·좌우 모두 24px로 준다.
+- `.nav-links`
+  - `display: flex`: `flex-direction`을 지정하지 않았으므로 기본값 `row`가 적용되어, 홈 / 문의하기 / 다크 모드 버튼이 가로로 나란히 놓인다.
+  - `align-items: center`: 세 항목을 세로 방향 가운데에 맞춘다.
+  - `gap: 16px`: 항목 사이 간격을 16px로 준다.
+- `.nav-toggle`
+  - `display: none`: 넓은 화면에서 햄버거 버튼이 보이지 않는 이유가 이 속성이다. HTML에는 버튼이 항상 들어 있지만, `display: none`이라 화면에 그려지지 않고 자리도 차지하지 않는다.
+  - `flex-direction: column`, `justify-content: center`, `gap: 5px`: 버튼이 `display: flex`로 바뀌었을 때(768px 이하) 안에 있는 `span.nav-toggle-bar` 3개를 5px 간격으로 세로로 쌓아 세 줄짜리 햄버거 모양을 만든다. 기본 상태에서는 `display: none`이라 효과가 보이지 않고, 미디어쿼리에서 `display: flex`로 바뀌어야 적용된다.
+  - `width: 44px`, `height: 44px`, `padding: 10px`: 버튼을 손가락으로 누르기 충분한 44px 정사각형으로 만든다.
+- `.nav-link`
+  - `padding: 8px 12px`: 메뉴 링크의 안쪽 여백을 위아래 8px, 좌우 12px로 준다. 나머지 속성은 글자 색과 hover 전환 효과라 반응형과는 관계가 없다.
+
+#### 3-2. 미디어쿼리 규칙: 모바일 (768px 이하) (`style.css`)
+
+```css
 @media (max-width: 768px) {
   .nav {
     flex-wrap: wrap;
@@ -273,8 +310,70 @@ setDarkMode(savedTheme === "dark");
   }
 }
 ```
+
+- 미디어쿼리 안에서 기본 규칙과 같은 선택자(`.nav`, `.nav-toggle`, `.nav-links`, `.nav-link`)를 다시 쓴다. 선택자 우선순위가 같으면 파일에서 나중에 나온 규칙이 적용되는데, 미디어쿼리 블록은 기본 규칙보다 `style.css` 아래쪽에 있다. 그래서 768px 이하에서는 여기 적힌 속성 값이 기본 값을 덮어쓴다.
+- 미디어쿼리에 적지 않은 속성은 기본 규칙 값이 그대로 유지된다. 예를 들어 `.nav`의 `justify-content: space-between`, `.nav-toggle`의 `flex-direction: column`은 모바일에서도 그대로 적용된다.
+
+| 선택자 | 속성 | 기본 (769px 이상) | 768px 이하 | 결과 |
+|---|---|---|---|---|
+| `.nav` | `flex-wrap` | `nowrap` (기본값) | `wrap` | 한 줄에 다 들어가지 않는 자식 요소가 다음 줄로 내려갈 수 있다 |
+| `.nav` | `padding` | `24px` | `16px 20px` | 위아래 여백이 줄어 헤더가 얇아지고, 좌우 여백도 줄어 좁은 화면을 넓게 쓴다 |
+| `.nav-toggle` | `display` | `none` | `flex` | 햄버거 버튼이 나타난다. 기본 규칙의 `flex-direction: column`이 적용되어 막대 3개가 세로로 쌓인다 |
+| `.nav-links` | `display` | `flex` | `none` | 메뉴 묶음이 숨겨지고 자리도 차지하지 않는다 |
+| `.nav-links` | `flex-direction` | `row` (기본값) | `column` | 메뉴를 펼쳤을 때 항목이 위에서 아래로 쌓인다 |
+| `.nav-links` | `align-items` | `center` | `stretch` | 세로로 쌓인 각 항목이 메뉴 영역의 가로 너비만큼 늘어난다 |
+| `.nav-links` | `gap` | `16px` | `8px` | 세로로 쌓인 항목 사이 간격이 8px이 된다 |
+| `.nav-links` | `width` | 지정 안 함 (내용 크기만큼) | `100%` | 메뉴 묶음이 헤더의 가로 너비 전체를 차지한다 |
+| `.nav-links` | `margin-top` | 지정 안 함 | `16px` | 로고가 있는 줄과 메뉴 사이에 16px 여백이 생긴다 |
+| `.nav-links.open` | `display` | 규칙 없음 | `flex` | `open` 클래스가 붙었을 때만 메뉴가 다시 보인다 |
+| `.nav-link` | `padding` | `8px 12px` | `12px` | 위아래 여백이 8px에서 12px로 커져 손가락으로 누르기 쉬워진다 |
+
+- 메뉴가 다음 줄로 내려가는 이유: `.nav-links`가 `width: 100%`로 헤더 너비 전체를 차지하려고 하므로 로고·햄버거 버튼과 같은 줄에 들어갈 수 없다. 이때 `.nav`가 `flex-wrap: wrap`이라 `.nav-links`가 다음 줄로 내려간다. `wrap`이 없으면 기본값 `nowrap` 때문에 세 요소가 한 줄 안에서 억지로 줄어들어 찌그러진다.
+- 메뉴가 세로로 쌓이는 이유: `.nav-links`의 `flex-direction: column` 때문에 홈 / 문의하기 / 다크 모드 버튼이 위에서 아래로 놓인다. `align-items: stretch`가 함께 적용되어 각 항목이 가로 전체 너비로 늘어난다.
+- 로고와 햄버거 버튼이 양 끝에 놓이는 이유: 메뉴가 닫혀 있으면 `.nav-links`가 `display: none`이라 첫 줄에는 로고와 햄버거 버튼 두 개만 남는다. `.nav`의 `justify-content: space-between`이 그대로 유지되므로 로고는 왼쪽 끝, 버튼은 오른쪽 끝에 붙는다. 메뉴가 열려도 메뉴는 둘째 줄로 내려가므로 첫 줄 모양은 바뀌지 않는다.
+- `.nav-links.open`이 `.nav-links`의 `display: none`을 이기는 이유: `.nav-links.open`은 클래스 2개로 이루어진 선택자라 클래스 1개인 `.nav-links`보다 우선순위가 높다. 그래서 `open` 클래스가 붙으면 `display: flex`가 적용된다.
+
+#### 3-3. `open` 클래스를 붙이고 떼는 코드 (`nav.js`)
+
+```javascript
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+navToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", isOpen);
+  navToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+});
+```
+
+- `index.html`, `contact.html` 모두 `<body>` 끝에서 `<script src="nav.js"></script>`로 이 스크립트를 불러온다. 그래서 `nav.js`가 실행되는 시점에는 헤더 요소가 이미 만들어져 있어 `querySelector`로 찾을 수 있다.
+- 1번째 줄: `document.querySelector(".nav-toggle")`로 햄버거 버튼(`button.nav-toggle`)을 찾아 `navToggle`에 저장한다.
+- 2번째 줄: `document.querySelector(".nav-links")`로 메뉴 묶음(`div.nav-links`)을 찾아 `navLinks`에 저장한다.
+- 4번째 줄: 햄버거 버튼에 click 이벤트 리스너를 등록한다. 버튼을 누를 때마다 화살표 함수 본문이 실행된다.
+- 5번째 줄: `navLinks.classList.toggle("open")`은 두 번째 인자가 없으므로 "뒤집기"로 동작한다. `open` 클래스가 없으면 추가하고, 있으면 제거한다. `toggle`은 실행한 뒤 클래스가 붙어 있으면 `true`, 없으면 `false`를 돌려주므로, `isOpen`에는 "클릭 후 메뉴가 열려 있는지"가 들어간다.
+  - `open`이 추가되면 3-2의 `.nav-links.open { display: flex; }`가 적용되어 메뉴가 펼쳐진다.
+  - `open`이 제거되면 `.nav-links { display: none; }`만 남아 메뉴가 다시 숨겨진다.
+- 6번째 줄: 버튼의 `aria-expanded` 속성을 `isOpen` 값(`"true"` / `"false"`)으로 바꾼다. 화면 모양에는 영향을 주지 않고, 스크린리더에 메뉴가 펼쳐져 있는지 알려 준다.
+- 7번째 줄: 버튼의 `aria-label`을 메뉴가 열려 있으면 `"메뉴 닫기"`, 닫혀 있으면 `"메뉴 열기"`로 바꿔 다음에 누르면 어떻게 되는지 알려 준다.
+- PC/태블릿에서는 햄버거 버튼이 `display: none`이라 누를 수 없으므로 이 코드가 실행되지 않는다. 또 `.nav-links.open` 규칙은 미디어쿼리 안에만 있어서, 모바일에서 메뉴를 연 채로 화면을 넓혀도 PC에서는 기본 규칙(`display: flex`, 가로 배치)대로 보인다.
+
 4. 화면 변화 서술
-- PC/태블릿 화면에서는 헤더 메뉴가 가로로 배치되어 있으며, 메뉴 항목들이 한 줄로 나열되어 있다.
-- 화면 변화는 미디어 쿼리로 화면 크기를 자동으로 감지하고 CSS 속성을 조정함으로써 이루어진다.
-- 만약 화면 너비가 768px 이하로 줄어들면, 메뉴 항목들이 숨겨지고 햄버거 버튼이 나타난다.
-- 햄버거 버튼을 누르면 자바스크립트를 통해 open 클래스가 추가/제거된다. 클래스가 붙으면 메뉴가 세로로 펼쳐지고, 제거되면 다시 숨겨진다
+
+**PC/태블릿 (769px 이상)**
+- 미디어쿼리가 적용되지 않으므로 기본 규칙만 적용된다.
+- `.nav-toggle`의 `display: none` 때문에 햄버거 버튼이 보이지 않는다.
+- `.nav`의 `display: flex`, `flex-direction: row`, `justify-content: space-between` 때문에 "홍박사커피" 로고는 왼쪽 끝, 메뉴 묶음은 오른쪽 끝에 한 줄로 놓인다.
+- `.nav-links`의 `display: flex`(가로 방향)와 `gap: 16px` 때문에 홈 / 문의하기 / 다크 모드 버튼이 16px 간격으로 가로로 나열된다.
+
+**모바일, 메뉴 닫힘 (768px 이하, `open` 클래스 없음)**
+- `.nav-links`의 `display: none` 때문에 홈 / 문의하기 / 다크 모드 버튼이 화면에서 사라진다.
+- `.nav-toggle`의 `display: flex` 때문에 햄버거 버튼이 나타나고, 기본 규칙의 `flex-direction: column`, `gap: 5px` 때문에 막대 3개가 세로로 쌓인 세 줄 모양이 된다.
+- 헤더 줄에는 로고와 햄버거 버튼 두 개만 남고, `justify-content: space-between` 때문에 로고는 왼쪽 끝, 버튼은 오른쪽 끝에 놓인다.
+- `.nav`의 `padding: 16px 20px` 때문에 PC보다 헤더 위아래 여백이 줄어든다.
+
+**모바일, 메뉴 열림 (햄버거 버튼 클릭 → `open` 클래스 추가)**
+- `nav.js`가 `div.nav-links`에 `open` 클래스를 추가하면 `.nav-links.open { display: flex; }`가 `display: none`을 덮어써서 메뉴가 다시 보인다.
+- `.nav-links`의 `width: 100%` 때문에 메뉴가 로고·버튼과 같은 줄에 들어갈 수 없고, `.nav`의 `flex-wrap: wrap` 때문에 메뉴가 둘째 줄로 내려간다. `margin-top: 16px` 때문에 첫 줄과 메뉴 사이에 16px 여백이 생긴다.
+- `.nav-links`의 `flex-direction: column` 때문에 홈 / 문의하기 / 다크 모드 버튼이 위에서 아래로 쌓이고, `gap: 8px` 때문에 항목 사이가 8px 벌어진다.
+- `.nav-links`의 `align-items: stretch` 때문에 각 항목이 헤더 가로 너비 전체로 늘어나고, `.nav-link`의 `padding: 12px` 때문에 링크의 위아래 여백이 커져 손가락으로 누르기 쉬워진다.
+- 햄버거 버튼을 다시 누르면 `open` 클래스가 제거되어 `.nav-links`의 `display: none`이 다시 적용되고, 메뉴가 접혀 "모바일, 메뉴 닫힘" 상태로 돌아간다.
