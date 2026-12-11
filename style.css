@@ -133,7 +133,10 @@ section {
   padding: 40px;
 }
 
-section h1 {
+section h1,
+.research-title,
+.monthlycoffee-title,
+.about-title {
   font-size: 40px;
   margin-bottom: 20px;
 }
@@ -189,11 +192,11 @@ section.research .research-image img {
   border-radius: 8px;
 }
 
-section.research .research-story h2 {
+section.research .research-story h3 {
   font-size: 24px;
 }
 
-section.research .research-story .research-principles h2 {
+section.research .research-story .research-principles h3 {
   font-size: 24px;
   margin-bottom: 15px;
   margin-top: 0;
@@ -247,10 +250,12 @@ section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
 
 .monthlycoffee-item-title-english {
   font-size: 15px;
+  font-weight: bold;
   color: var(--color-text-secondary);
   margin: 0;
 }
 .monthlycoffee-item-title {
+  font-size: 24px;
   margin-bottom: 4px;
 }
 
@@ -403,7 +408,10 @@ section.contact-form-section h2 {
     padding: 32px;
   }
 
-  section h1 {
+  section h1,
+  .research-title,
+  .monthlycoffee-title,
+  .about-title {
     font-size: 34px;
   }
 
@@ -459,7 +467,10 @@ section.contact-form-section h2 {
     padding: 24px 20px;
   }
 
-  section h1 {
+  section h1,
+  .research-title,
+  .monthlycoffee-title,
+  .about-title {
     font-size: 28px;
   }
 
@@ -467,8 +478,8 @@ section.contact-form-section h2 {
     padding: 56px 20px;
   }
 
-  section.research .research-story h2,
-  section.research .research-story .research-principles h2 {
+  section.research .research-story h3,
+  section.research .research-story .research-principles h3 {
     font-size: 20px;
   }
 
