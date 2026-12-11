@@ -36,14 +36,7 @@
 }
 
 html {
-  font-family: "Pretendard";
-  box-sizing: border-box;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: inherit;
+  font-family: "Pretendard", sans-serif;
 }
 
 body {
@@ -63,7 +56,6 @@ body {
 }
 
 .nav-title {
-  text-decoration: none;
   font-size: 24px;
   font-weight: bold;
   color: var(--color-text);
@@ -86,8 +78,6 @@ body {
   border-radius: 4px;
   background-color: var(--color-background);
   color: var(--color-text);
-  font: inherit;
-  cursor: pointer;
 }
 
 .theme-toggle:hover {
@@ -185,7 +175,6 @@ section.research .research-image {
 }
 
 section.research .research-image img {
-  display: block;
   width: 100%;
   height: 400px;
   object-fit: cover;
@@ -194,22 +183,26 @@ section.research .research-image img {
 
 section.research .research-story h3 {
   font-size: 24px;
+  margin-bottom: 12px;
+}
+
+section.research .research-story > p {
+  margin-bottom: 24px;
 }
 
 section.research .research-story .research-principles h3 {
   font-size: 24px;
   margin-bottom: 15px;
-  margin-top: 0;
 }
 
 section.research .research-story .research-principles ul.research-principles-list {
   list-style-type: disc;
   padding-left: 20px;
-  margin: 0;
 }
 
 section.monthlycoffee .monthlycoffee-description {
   color: var(--color-text-secondary);
+  margin-bottom: 20px;
 }
 
 .monthlycoffee-swiper {
@@ -252,11 +245,14 @@ section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
   font-size: 15px;
   font-weight: bold;
   color: var(--color-text-secondary);
-  margin: 0;
 }
 .monthlycoffee-item-title {
   font-size: 24px;
+  margin-top: 16px;
   margin-bottom: 4px;
+}
+.monthlycoffee-item-description {
+  margin-top: 12px;
 }
 
 section.about {
@@ -266,6 +262,10 @@ section.about {
   gap: 100px;
   justify-content: space-between;
   align-items: start;
+}
+
+.about-description {
+  margin-bottom: 16px;
 }
 
 ul.about-info {
@@ -283,7 +283,7 @@ footer {
   background-color: var(--color-background-nav);
   color: var(--color-text);
   text-align: center;
-  padding: 20px;
+  padding: 32px 20px;
 }
 
 
@@ -301,7 +301,6 @@ section.contact-form-section {
 section.contact-form-section h2 {
   font-size: 28px;
   margin-bottom: 24px;
-  margin-top: 0;
   color: var(--color-text-heading);
 }
 
@@ -330,7 +329,6 @@ section.contact-form-section h2 {
   border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: 16px;
-  font-family: inherit;
   color: var(--color-text);
   background: var(--color-background-input);
   transition: border-color 0.2s;
@@ -358,7 +356,6 @@ section.contact-form-section h2 {
   padding: 12px 0;
   font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
   transition: background 0.2s;
 }
 
@@ -392,7 +389,6 @@ section.contact-form-section h2 {
 
 .modal-content h2 {
   font-size: 22px;
-  margin-top: 0;
   margin-bottom: 16px;
 }
 
