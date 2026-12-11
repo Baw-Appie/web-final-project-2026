@@ -12,6 +12,10 @@
   <!-- Leaflet CSS / JS (무료, API 키 불필요) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Swiper CSS / JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 </head>
 
 
@@ -62,31 +66,34 @@
     <section class="monthlycoffee">
       <h1 class="monthlycoffee-title">이달의 원두</h1>
       <p class="monthlycoffee-description">이달의 원두를 소개합니다.</p>
-      <div class="monthlycoffee-items">
-        <div class="monthlycoffee-item">
-          <div class="monthlycoffee-item-image">
-            <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2" alt="에티오피아 예가체프 이미지">
+      <div class="monthlycoffee-swiper swiper">
+        <div class="monthlycoffee-items swiper-wrapper">
+          <div class="monthlycoffee-item swiper-slide">
+            <div class="monthlycoffee-item-image">
+              <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2" alt="에티오피아 예가체프 이미지">
+            </div>
+            <h2 class="monthlycoffee-item-title">에티오피아 예가체프</h2>
+            <h3 class="monthlycoffee-item-title-english">Ethiopia Yirgacheffe</h3>
+            <p class="monthlycoffee-item-description">꽃향기와 과일향이 풍부한 에티오피아 예가체프 원두입니다. 부드러운 산미와 달콤한 여운이 특징입니다.</p>
           </div>
-          <h2 class="monthlycoffee-item-title">에티오피아 예가체프</h2>
-          <h3 class="monthlycoffee-item-title-english">Ethiopia Yirgacheffe</h3>
-          <p class="monthlycoffee-item-description">꽃향기와 과일향이 풍부한 에티오피아 예가체프 원두입니다. 부드러운 산미와 달콤한 여운이 특징입니다.</p>
-        </div>
-        <div class="monthlycoffee-item">
-          <div class="monthlycoffee-item-image">
-            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd" alt="콜롬비아 수프리모 이미지">
+          <div class="monthlycoffee-item swiper-slide">
+            <div class="monthlycoffee-item-image">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd" alt="콜롬비아 수프리모 이미지">
+            </div>
+            <h2 class="monthlycoffee-item-title">콜롬비아 수프리모</h2>
+            <h3 class="monthlycoffee-item-title-english">Colombia Supremo</h3>
+            <p class="monthlycoffee-item-description">밸런스가 뛰어난 콜롬비아 수프리모 원두입니다. 초콜릿과 견과류의 풍미가 조화를 이루며, 부드러운 바디감을 제공합니다.</p>
           </div>
-          <h2 class="monthlycoffee-item-title">콜롬비아 수프리모</h2>
-          <h3 class="monthlycoffee-item-title-english">Colombia Supremo</h3>
-          <p class="monthlycoffee-item-description">밸런스가 뛰어난 콜롬비아 수프리모 원두입니다. 초콜릿과 견과류의 풍미가 조화를 이루며, 부드러운 바디감을 제공합니다.</p>
-        </div>
-        <div class="monthlycoffee-item">
-          <div class="monthlycoffee-item-image">
-            <img src="https://images.unsplash.com/photo-1518057111178-44a106bad636" alt="브라질 산토스 이미지">
+          <div class="monthlycoffee-item swiper-slide">
+            <div class="monthlycoffee-item-image">
+              <img src="https://images.unsplash.com/photo-1518057111178-44a106bad636" alt="브라질 산토스 이미지">
+            </div>
+            <h2 class="monthlycoffee-item-title">브라질 산토스</h2>
+            <h3 class="monthlycoffee-item-title-english">Brazil Santos</h3>
+            <p class="monthlycoffee-item-description">고소한 맛과 단맛이 특징인 브라질 산토스 원두입니다. 다크 초콜릿과 캐러멜의 풍미가 어우러져 깊은 맛을 느낄 수 있습니다.</p>
           </div>
-          <h2 class="monthlycoffee-item-title">브라질 산토스</h2>
-          <h3 class="monthlycoffee-item-title-english">Brazil Santos</h3>
-          <p class="monthlycoffee-item-description">고소한 맛과 단맛이 특징인 브라질 산토스 원두입니다. 다크 초콜릿과 캐러멜의 풍미가 어우러져 깊은 맛을 느낄 수 있습니다.</p>
         </div>
+        <div class="swiper-pagination"></div>
       </div>
     </section>
 
@@ -116,6 +123,7 @@
   <script src="map.js"></script>
   <script src="nav.js"></script>
   <script src="darkmode.js"></script>
+  <script src="swiper.js"></script>
 
 </body>
 

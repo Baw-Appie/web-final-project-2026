@@ -209,13 +209,18 @@ section.monthlycoffee .monthlycoffee-description {
   color: var(--color-text-secondary);
 }
 
-section.monthlycoffee .monthlycoffee-items {
-  display: flex;
+.monthlycoffee-swiper {
+  --swiper-theme-color: var(--color-accent);
+}
+
+.monthlycoffee-swiper .swiper-pagination {
+  position: static;
+  margin-top: 16px;
 }
 
 section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
-  flex: 1;
-  margin: 10px;
+  box-sizing: border-box;
+  height: auto;
   padding: 20px;
   background-color: var(--color-background);
   border-radius: 8px;
@@ -413,14 +418,6 @@ section.contact-form-section h2 {
     height: 320px;
   }
 
-  section.monthlycoffee .monthlycoffee-items {
-    flex-wrap: wrap;
-  }
-
-  section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
-    flex: 1 1 calc(50% - 20px);
-  }
-
   .monthlycoffee-item-image {
     height: 280px;
   }
@@ -477,11 +474,6 @@ section.contact-form-section h2 {
 
   section.research .research-image img {
     height: 240px;
-  }
-
-  section.monthlycoffee .monthlycoffee-items .monthlycoffee-item {
-    flex-basis: 100%;
-    margin: 10px 0;
   }
 
   .monthlycoffee-item-image {
