@@ -74,38 +74,126 @@
 >> 이벤트 -> 함수 -> 클래스 변화 순서 -> 파일명 -> 함수명 -> 클래스명 포함
 >> 관련 코드 붙여넣기 • 각 줄의 역할 설명
 
-다크모드 토글 버튼을 누르면 아래와 같은 흐름으로 동작한다
-1. ```<button class="theme-toggle" type="button">다크 모드</button>``` 버튼 클릭
-2. theme-toggle 클래스가 있는 버튼을 누르면 darkmode.js 내 ```document.querySelector(".theme-toggle").addEventListener("click", () => {})``` 를 통해서 이벤트 리스너로 등록된 함수가 호출된다.
-3. 아래 함수들이 호출되어 html 태그에 dark 클래스가 추가/제거되고, localStorage에 현재 테마 상태가 저장된다.
+다크모드 토글 버튼을 누르면 아래와 같은 흐름으로 동작한다.
+
+```text
+.theme-toggle 버튼 click 이벤트 발생
+-> darkmode.js의 click 이벤트 리스너(화살표 함수) 실행
+-> localStorage에 "dark" / "light" 저장
+-> setDarkMode(isDarkMode) 함수 호출
+-> <html> 태그에 dark 클래스 추가 또는 제거
+-> style.css의 :root.dark 규칙이 적용 또는 해제되어 CSS 변수 값이 바뀜
+-> var(--color-...)로 변수를 참조하는 모든 요소의 색이 바뀜
+```
+
+#### 1단계: 버튼 클릭 (`index.html`, `contact.html`)
+
+```html
+<button class="theme-toggle" type="button">다크 모드</button>
+```
+
+- 두 페이지의 헤더(`nav.nav` 안의 `div.nav-links`)에 모두 `theme-toggle` 클래스를 가진 버튼이 있다.
+- 두 페이지 모두 `<body>` 끝에서 `<script src="darkmode.js"></script>`로 같은 스크립트를 불러오기 때문에, 어느 페이지에서 눌러도 같은 방식으로 동작한다.
+- 스크립트를 `<body>` 끝에서 불러오므로, `darkmode.js`가 실행되는 시점에는 버튼 요소가 이미 만들어져 있어 `querySelector`로 찾을 수 있다.
+
+#### 2단계: click 이벤트 리스너 실행 (`darkmode.js`)
+
 ```javascript
-// 다크모드 설정 함수 정의. enabled로 다크모드 여부를 전달받음
-function setDarkMode(enabled) {
-  // html 태그에 dark 클래스 추가/제거
-  document.documentElement.classList.toggle("dark", enabled);
-  // enabled가 true면 "라이트 모드", false면 "다크 모드"로 버튼 안 글자 변경
-  document.querySelector(".theme-toggle").textContent = enabled ? "라이트 모드" : "다크 모드";
-}
-
-// 페이지 로드 시 localStorage에서 theme 값을 가져온다
-const savedTheme = localStorage.getItem("theme");
-// setDarkMode 함수 호출하여 저장된 테마 상태 적용
-setDarkMode(savedTheme === "dark");
-
-// .theme-toggle 버튼 클릭 시 아래 코드를 실행하는 이벤트 리스너 등록
 document.querySelector(".theme-toggle").addEventListener("click", () => {
-  // 현재 html 태그에 dark 클래스가 있는지 확인하여 isDarkMode 변수에 저장한다
-  // 만약 dark 클래스가 없으면 isDarkMode는 true, 있으면 false
-  // (라이트모드면 다크모드로 바꾸고, 다크모드면 라이트모드로 바꾸기 위해서 반대로 저장)
   const isDarkMode = !document.documentElement.classList.contains("dark");
-  // localStorage에 현재 테마 상태 저장한다 (새로고침 시에도 유지되도록)
   localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-  // setDarkMode 함수 호출하여 다크모드 적용
   setDarkMode(isDarkMode);
 });
-````
-4. setDarkMode 함수에서 html 태그에 dark 클래스가 추가되면, CSS에서 .dark를 선택자로 하는 스타일이 적용되어 화면 색상이 바뀐다. 또한 버튼 글자도 "라이트 모드"로 변경된다.
-5. localStorage에 현재 테마 상태가 저장되어 새로고침 시에도 다크모드/라이트모드 상태가 유지된다.
+```
+
+- 1번째 줄: `document.querySelector(".theme-toggle")`로 문서에서 `theme-toggle` 클래스를 가진 첫 번째 요소, 즉 다크모드 버튼을 찾는다. 그리고 `addEventListener("click", () => { ... })`로 이 버튼에 click 이벤트가 발생하면 두 번째 인자로 넘긴 화살표 함수를 실행하도록 등록한다. 등록은 스크립트가 처음 실행될 때 한 번만 하고, 함수 본문은 버튼을 누를 때마다 실행된다.
+- 2번째 줄: `document.documentElement`는 문서의 최상위 요소인 `<html>` 태그다. `classList.contains("dark")`는 지금 `<html>`에 `dark` 클래스가 있으면 `true`(현재 다크모드), 없으면 `false`(현재 라이트모드)를 돌려준다. 앞에 `!`를 붙여 값을 뒤집었기 때문에 `isDarkMode`에는 "현재 상태"가 아니라 "클릭 후에 바뀌어야 할 상태"가 들어간다. 현재 라이트모드면 `true`, 현재 다크모드면 `false`가 된다.
+- 3번째 줄: `isDarkMode`가 `true`면 `"dark"`, `false`면 `"light"`를 `theme`라는 이름으로 `localStorage`에 저장한다. `localStorage`는 브라우저에 남는 저장소라서 새로고침하거나 다른 페이지로 이동해도 값이 유지된다. 이 값은 5단계에서 사용한다.
+- 4번째 줄: 실제로 화면을 바꾸는 `setDarkMode` 함수에 새 상태(`isDarkMode`)를 넘겨 호출한다.
+
+#### 3단계: `setDarkMode` 함수에서 `dark` 클래스 추가/제거 (`darkmode.js`)
+
+```javascript
+function setDarkMode(enabled) {
+  document.documentElement.classList.toggle("dark", enabled);
+  document.querySelector(".theme-toggle").textContent = enabled ? "라이트 모드" : "다크 모드";
+}
+```
+
+- 1번째 줄: 다크모드를 켤지(`true`) 끌지(`false`)를 매개변수 `enabled`로 받는 함수를 정의한다.
+- 2번째 줄: `<html>` 태그의 `classList.toggle("dark", enabled)`로 `dark` 클래스를 추가하거나 제거한다.
+  - `toggle`을 두 번째 인자 없이 `toggle("dark")`로 쓰면 클래스가 있으면 빼고 없으면 넣는 "뒤집기"로 동작한다.
+  - 두 번째 인자를 주면 그 값에 따라 동작이 정해진다. `enabled`가 `true`면 `dark` 클래스를 추가하고(이미 있으면 그대로 둔다), `false`면 `dark` 클래스를 제거한다(없으면 그대로 둔다).
+  - 결과적으로 다크모드일 때는 `<html class="dark">`, 라이트모드일 때는 `<html>`이 된다.
+  - 두 번째 인자를 쓰면 현재 클래스 상태와 상관없이 원하는 상태로 정확히 맞출 수 있다. 그래서 버튼을 클릭할 때(2단계)와 페이지를 처음 불러올 때(5단계) 같은 함수를 그대로 쓸 수 있다.
+- 3번째 줄: 버튼 글자를 "다음에 누르면 바뀔 모드"로 바꾼다. 다크모드가 켜지면(`enabled`가 `true`) `"라이트 모드"`, 꺼지면 `"다크 모드"`가 된다.
+
+#### 4단계: `dark` 클래스에 따라 CSS 변수 값이 바뀌어 색상이 바뀌는 원리 (`style.css`)
+
+```css
+:root {
+  --color-background: #fff;
+  --color-background-subtle: #f9f9f9;
+  --color-background-nav: #f0f0f0;
+  --color-background-hover: #e0e0e0;
+  --color-background-input: #fafafa;
+  --color-text: #333;
+  --color-text-heading: #222;
+  --color-text-secondary: #666;
+  --color-text-label: #444;
+  --color-border: #ccc;
+  --color-accent: #007bff;
+  --color-accent-hover: #0056b3;
+  --color-error: #e74c3c;
+  --color-shadow: rgba(0, 0, 0, 0.07);
+  --color-text-on-image: #fff;
+}
+
+:root.dark {
+  --color-background: #121212;
+  --color-background-subtle: #1b1b1b;
+  --color-background-nav: #242424;
+  --color-background-hover: #383838;
+  --color-background-input: #242424;
+  --color-text: #e5e5e5;
+  --color-text-heading: #f5f5f5;
+  --color-text-secondary: #b0b0b0;
+  --color-text-label: #d0d0d0;
+  --color-border: #444;
+  --color-accent: #66b2ff;
+  --color-accent-hover: #3b91e6;
+  --color-error: #ff6b6b;
+  --color-shadow: rgba(0, 0, 0, 0.35);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.nav {
+  background-color: var(--color-background-nav);
+}
+```
+
+- `:root`는 문서의 최상위 요소, HTML에서는 `<html>` 태그를 가리키는 선택자다. 여기에 `--color-background` 같은 CSS 변수(사용자 정의 속성)를 만들고 라이트모드 색을 넣어 둔다.
+- `:root.dark`는 "`dark` 클래스를 가진 `<html>` 태그"에만 맞는 선택자다. 3단계에서 `<html>`에 `dark` 클래스가 붙으면 이 규칙이 적용되어 같은 이름의 변수들이 어두운 색 값으로 다시 정의된다. 이때 `:root`와 `:root.dark` 두 규칙이 모두 `<html>`에 적용되지만, `:root.dark`가 클래스 선택자가 하나 더 붙어 우선순위가 높으므로 `:root.dark`의 값이 사용된다. 반대로 `dark` 클래스가 제거되면 `:root.dark` 규칙은 더 이상 맞지 않으므로 `:root`의 라이트모드 값으로 돌아간다.
+- `body`, `.nav` 같은 요소들은 `var(--color-background)`처럼 변수 이름으로 참조한다. CSS 변수는 부모에서 자식으로 상속되므로, `<html>`에 정의된 변수 값을 페이지 안의 모든 요소가 물려받는다.
+- 예를 들어 `body`의 `background-color: var(--color-background)`는 라이트모드에서는 `#fff`(흰색)로, `<html>`에 `dark` 클래스가 붙으면 `#121212`(검은색에 가까운 회색)로 나온다. `color: var(--color-text)`도 `#333`에서 `#e5e5e5`로 바뀌어 글자가 밝아진다. `.nav`의 배경도 `--color-background-nav` 값에 따라 `#f0f0f0`에서 `#242424`로 바뀐다.
+- 정리하면, JS는 `<html>` 태그에 `dark` 클래스를 추가/제거 하고, CSS는 그 클래스가 있는지/없는지에 따라 변수 값이 바뀐다. 변수 값이 바뀌면 브라우저가 그 변수를 참조하는 모든 요소의 색을 다시 바꾸니까 페이지 전체 색이 한 번에 바뀐다.
+
+#### 5단계: 페이지를 열 때 저장된 테마 복원 (`darkmode.js`)
+
+```javascript
+const savedTheme = localStorage.getItem("theme");
+setDarkMode(savedTheme === "dark");
+```
+
+- 1번째 줄: 이 두 줄은 함수 안에 있지 않으므로 페이지를 열거나 새로고침해서 `darkmode.js`가 실행될 때 바로 한 번 실행된다. `localStorage`에서 2단계에서 저장한 `theme` 값을 읽어 `savedTheme`에 넣는다. 한 번도 버튼을 누른 적이 없으면 `null`이다.
+- 2번째 줄: `savedTheme === "dark"`는 저장된 값이 `"dark"`일 때만 `true`, `"light"`나 `null`이면 `false`다. 이 결과를 `setDarkMode`에 넘겨 3단계와 같은 방식으로 `dark` 클래스와 버튼 글자를 맞춘다.
+- 그래서 다크모드로 바꾼 뒤 새로고침하거나 `index.html`에서 `contact.html`로 이동해도 다크모드가 유지되고, 처음 방문하면 라이트모드로 시작한다.
 
 ### 화면 너비에 따라 모양이 바뀌는 영역 하나를 골라 설명
 >> 해당 영역의 HTML 구조 (태그 : 클래스명) 기재
