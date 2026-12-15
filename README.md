@@ -167,8 +167,6 @@ function setDarkMode(enabled) {
 }
 
 body {
-  margin: 0;
-  padding: 0;
   background-color: var(--color-background);
   color: var(--color-text);
 }
@@ -250,11 +248,9 @@ setDarkMode(savedTheme === "dark");
   border: 1px solid var(--color-border);
   border-radius: 4px;
   background-color: var(--color-background);
-  cursor: pointer;
 }
 
 .nav-link {
-  text-decoration: none;
   color: var(--color-text);
   font-size: 16px;
   transition: color 0.3s ease, background-color 0.3s ease;
